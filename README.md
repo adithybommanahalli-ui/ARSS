@@ -266,12 +266,12 @@ python -m spacy download en_core_web_sm
 Create `server/.env`:
 
 ```env
-PORT=5000
+PORT=5001
 MONGODB_URI=mongodb://localhost:27017/arss_db
 JWT_SECRET=replace_with_a_long_random_secret
 JWT_EXPIRES_IN=7d
 ADMIN_EMAIL=your_admin_email@example.com
-CLIENT_URL=http://localhost:3000
+CLIENT_URL=http://localhost:5000
 ```
 
 For Gmail intake and status notifications, also configure:
@@ -291,11 +291,7 @@ GMAIL_APP_PASSWORD=your_16_character_app_password
 npm run dev:server
 ```
 
-The Express API runs on:
-
-```text
-http://localhost:5000
-```
+Check the API at [localhost:5001/api/health](http://localhost:5001/api/health). Set `PORT=5001` in `server/.env` before starting Express. Otherwise it defaults to the same port as Vite.
 
 ### Start the frontend
 
@@ -305,11 +301,7 @@ In another terminal:
 npm run dev:client
 ```
 
-The Vite development server runs on:
-
-```text
-http://localhost:3000
-```
+Open [localhost:5000](http://localhost:5000/). The [Vite configuration](client/vite.config.js) forwards `/api` requests to Express on port 5001.
 
 ### Production build
 
@@ -418,7 +410,7 @@ The project includes a Docker-based deployment configuration and a dedicated dep
 
 ```bash
 docker build -t arss .
-docker run --env-file server/.env -p 5000:5000 arss
+docker run --env-file server/.env -e PORT=5000 -p 5000:5000 arss
 ```
 
 For hosted deployment, see **[DEPLOY.md](DEPLOY.md)** for MongoDB Atlas, Render, and Replit setup instructions.
@@ -480,9 +472,7 @@ Potential areas for extending ARSS include:
 
 ARSS is an active project combining automated resume screening with recruiter-facing workflow management. The current repository contains the web application, AI pipeline, database models, email automation, deployment configuration, and supporting documentation.
 
-## Author
-
-**Aditya Basavaraj Bommanahalli**
+## Project links
 
 GitHub: [@adithybommanahalli-ui](https://github.com/adithybommanahalli-ui)
 
@@ -491,3 +481,7 @@ GitHub: [@adithybommanahalli-ui](https://github.com/adithybommanahalli-ui)
 <p align="center">
   Built as an AI-assisted recruitment and resume screening platform.
 </p>
+
+## Author
+
+Aditya Basavaraj
