@@ -10,6 +10,12 @@
   <a href="https://github.com/adithybommanahalli-ui/ARSS/issues">Issues</a>
 </p>
 
+## Illustrated walkthrough
+
+[![Compare a sample resume with job requirements](docs/walkthrough.gif)](https://raw.githubusercontent.com/adithybommanahalli-ui/ARSS/main/docs/walkthrough.mp4)
+
+[Download the 12-second video with sound (MP4)](https://raw.githubusercontent.com/adithybommanahalli-ui/ARSS/main/docs/walkthrough.mp4)
+
 ## Overview
 
 ARSS (AI Resume Screening System) is a full-stack recruitment platform that automates the first stage of resume screening.
